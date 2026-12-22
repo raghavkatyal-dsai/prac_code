@@ -3,7 +3,14 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 st.set_page_config(page_title="StartUp Analysis",layout='wide')
-df = pd.read_csv("data/startup_cleaned.csv")
+from pathlib import Path
+
+# Get the directory where app.py is located
+current_dir = Path(__file__).parent
+csv_path = current_dir / "data" / "startup_cleaned.csv"
+
+df = pd.read_csv(csv_path)
+
 df['date'] = pd.to_datetime(df['date'])
 df['year'] = df['date'].dt.year
 df['month'] = df['date'].dt.month
